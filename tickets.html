@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>เลือกที่นั่ง · CGM48</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tickets.css">
+  <script src="concerts.js" defer></script>
+  <script src="tickets.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="CGM48"></a>
+      <a class="link" href="index.html#tickets">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+        เลือกคอนเสิร์ตอื่น
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1 id="showName"></h1>
+        <p id="showInfo"></p>
+      </div>
+      <div class="times" role="group" aria-label="เลือกรอบการแสดง">
+        <b>เลือกรอบ</b>
+        <div id="showTimes"></div>
+      </div>
+    </div>
+    <p class="notice">โหมดทดลอง · รอบแสดง ผัง และราคาเป็นข้อมูลจำลอง ไม่มีการจองหรือชำระเงินจริง</p>
+    <div class="hall">
+      <section class="auditorium" aria-label="ผังที่นั่ง">
+        <div class="stage">
+          <svg viewBox="0 0 520 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 39 Q260 -32 519 39 L509 56 Q260 -5 11 56Z"/>
+            <path d="M11 56 Q260 -5 509 56" fill="none" stroke="#a3dfc1" stroke-width="3"/>
+          </svg>
+          <strong>STAGE</strong>
+        </div>
+        <div id="seatMap" role="group" aria-label="กดเลือกที่นั่ง กดซ้ำเพื่อยกเลิก"></div>
+        <div class="legend">
+          <span><i class="free"></i>ว่าง</span>
+          <span><i class="chosen">✓</i>เลือกแล้ว</span>
+          <span><i class="taken">×</i>ไม่ว่าง</span>
+        </div>
+      </section>
+      <aside class="order">
+        <div class="poster">
+          <img id="poster" alt="">
+          <img src="assets/stamp.svg" class="seal" alt="">
+        </div>
+        <div class="order-body">
+          <h2>ที่นั่งของคุณ <span>Tickets</span></h2>
+          <p id="when"></p>
+          <div class="selection">
+            <div id="seatTags"></div>
+            <button id="clear" hidden>ล้างทั้งหมด</button>
+          </div>
+          <div class="totals" aria-live="polite" aria-atomic="true">
+            <span id="quantity"></span><strong id="totalPrice"></strong>
+          </div>
+          <button class="btn" id="confirm" disabled>ยืนยันที่นั่งจำลอง</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap"><small>© 2026 CGM48 / iAM · สงวนลิขสิทธิ์ภาพและผลงานของศิลปิน · เว็บไซต์ต้นแบบเพื่อการศึกษา</small></div>
+  </footer>
+  <dialog id="pass" aria-labelledby="passTitle">
+    <div class="pass-head"><b>CGM48</b><span>บัตรตัวอย่าง</span></div>
+    <div class="pass-body">
+      <h2 id="passTitle"></h2>
+      <p id="passVenue"></p>
+      <p id="passTime"></p>
+      <div class="tear">
+        <small>ที่นั่ง</small>
+        <strong id="passSeats"></strong>
+        <p id="passTotal"></p>
+      </div>
+      <p class="warning">บัตรจำลอง ใช้เข้างานไม่ได้</p>
+      <div class="actions">
+        <button id="revise" autofocus>แก้ไขที่นั่ง</button>
+        <a class="btn" href="index.html#tickets">กลับไปหน้าคอนเสิร์ต</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

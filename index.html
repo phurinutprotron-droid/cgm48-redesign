@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CGM48 — สถานีเชียงใหม่ • ตารางงาน สมาชิก และผลงานเพลง</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="concerts.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img src="assets/logo.svg" alt="CGM48"></a>
+      <nav id="siteNav" aria-label="เมนูหลัก">
+        <a href="#top" aria-current="location">หน้าแรก</a>
+        <a href="#schedule">ตารางงาน</a>
+        <a href="#tickets">บัตรคอนเสิร์ต</a>
+        <a href="#members">สมาชิก</a>
+        <a href="#discography">ผลงานเพลง</a>
+        <a href="#channels">ช่องทางติดตาม</a>
+      </nav>
+      <a class="btn contact" href="#booking" aria-controls="bookingPanel" aria-expanded="false"><svg aria-hidden="true"><use href="#mail"/></svg>ติดต่องาน</a>
+      <button id="menuToggle" aria-label="เมนู" aria-expanded="false" aria-controls="siteNav"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="เพลงแนะนำ" aria-roledescription="สไลด์">
+      <div class="wrap feature">
+        <div class="intro" aria-live="polite" aria-atomic="true">
+          <p class="edition" id="edition">CGM48 ORIGINAL STAGE</p>
+          <h1 id="song">สถานีเชียงใหม่</h1>
+          <p id="subtitle" lang="en">Chiang Mai Station</p>
+          <a class="btn watch" href="https://www.youtube.com/watch?v=BVVsngvVpY0" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#play"/></svg>ดูมิวสิกวิดีโอ
+          </a>
+        </div>
+        <a class="print" href="https://www.youtube.com/watch?v=BVVsngvVpY0" target="_blank" rel="noopener">
+          <img id="photo" src="assets/station.webp" alt="ดู MV สถานีเชียงใหม่ บน YouTube" width="1280" height="720" fetchpriority="high">
+          <img class="stamp" src="assets/stamp.svg" alt="">
+        </a>
+        <div class="controls">
+          <button id="prev" aria-label="เพลงก่อนหน้า"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span id="slideNumber">01</span><span class="track"></span><span id="total">04</span>
+          <button id="next" aria-label="เพลงถัดไป"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="wrap section">
+      <div class="heading">
+        <h2>ตารางงาน <span>Schedule</span></h2>
+        <div id="scheduleFilters" class="filters" role="group" aria-label="กรองตารางงาน">
+          <button data-filter="all" aria-pressed="true">ทั้งหมด</button>
+          <button data-filter="dec">ธ.ค. 2026</button>
+          <button data-filter="concert">คอนเสิร์ต</button>
+          <button data-filter="release">ซิงเกิล</button>
+        </div>
+      </div>
+      <div id="scheduleList"></div>
+      <button class="expand" id="moreEvents" aria-controls="scheduleList"></button>
+      <section id="tickets">
+        <div class="heading">
+          <h2>บัตรคอนเสิร์ต <span>Tickets</span></h2>
+          <p>รอบจำลองสำหรับทดลองเลือกที่นั่ง</p>
+        </div>
+        <div id="showList"></div>
+      </section>
+    </section>
+
+    <section id="members" class="section">
+      <div class="wrap">
+        <div class="heading">
+          <h2>สมาชิก <span>Members</span></h2>
+          <label class="search"><svg aria-hidden="true"><use href="#search"/></svg>
+            <input aria-label="ค้นหาสมาชิก" id="memberSearch" type="search" placeholder="ค้นหาสมาชิก" autocomplete="off">
+          </label>
+        </div>
+        <div class="roster">
+          <div id="memberFilters" class="filters" role="group" aria-label="กรองสมาชิก">
+            <button data-filter="all" aria-pressed="true">ทั้งหมด</button>
+            <button data-filter="Team C">Team C</button>
+            <button data-filter="Trainee">Trainee</button>
+            <button data-filter="2">รุ่น 2</button><button data-filter="3">รุ่น 3</button>
+            <button data-filter="4">รุ่น 4</button><button data-filter="5">รุ่น 5</button>
+          </div>
+          <span id="membersCount" aria-live="polite"></span>
+        </div>
+        <div id="membersGrid"></div>
+        <button class="expand" id="moreMembers" aria-controls="membersGrid"></button>
+      </div>
+    </section>
+
+    <section id="discography" class="wrap section">
+      <div class="heading">
+        <h2>ผลงานเพลง <span>Music videos</span></h2>
+        <a class="link" href="https://www.youtube.com/@CGM48official" target="_blank" rel="noopener">YouTube <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div id="discographyGrid"></div>
+    </section>
+
+    <section id="booking">
+      <div class="wrap">
+        <h2><button id="bookingToggle" aria-expanded="false" aria-controls="bookingPanel">
+          ติดต่องานและสปอนเซอร์ <svg aria-hidden="true"><use href="#plus"/></svg>
+        </button></h2>
+      </div>
+      <div class="wrap booking" id="bookingPanel" hidden>
+        <div id="business">
+          <h3>เลือกประเภทงาน</h3>
+          <p>เลือกประเภทงานแล้วกรอกรายละเอียดเพื่อทำบรีฟ จากนั้นคัดลอกไปส่งให้ทีมงานทาง <a href="https://www.facebook.com/cgm48official" rel="noopener" target="_blank">Facebook ของ CGM48</a></p>
+          <div class="presets">
+            <button data-preset="Event / Mini Concert">อีเวนต์และมินิคอนเสิร์ต</button>
+            <button data-preset="Brand Presenter / โฆษณา">พรีเซนเตอร์และโฆษณา</button>
+            <button data-preset="Social Media / TikTok / IG">คอนเทนต์โซเชียลมีเดีย</button>
+            <button data-preset="Sponsorship / ร่วมจัดกิจกรรม">สปอนเซอร์และร่วมจัดกิจกรรม</button>
+          </div>
+        </div>
+        <form id="bookingForm">
+          <label class="wide">ชื่อผู้ติดต่อหรือบริษัท *
+            <input id="orgName" name="orgName" required pattern=".*\S.*" autocomplete="organization">
+          </label>
+          <label>อีเมลหรือ LINE ID *<input id="contactEmail" name="contactEmail" required pattern=".*\S.*"></label>
+          <label>เบอร์โทรศัพท์ *<input id="contactPhone" name="contactPhone" type="tel" required autocomplete="tel" pattern=".*[0-9].*"></label>
+          <label>ประเภทงาน *
+            <select id="jobType" name="jobType" required>
+              <option>Event / Mini Concert</option><option>Brand Presenter / โฆษณา</option>
+              <option>Social Media / TikTok / IG</option><option>PR / สัมภาษณ์ / สื่อมวลชน</option>
+              <option>Sponsorship / ร่วมจัดกิจกรรม</option>
+            </select>
+          </label>
+          <label>งบประมาณ
+            <select id="budgetRange" name="budgetRange">
+              <option>ขอเรทราคาเบื้องต้น</option><option>50,000 – 150,000 บาท</option>
+              <option>150,000 – 500,000 บาท</option><option>500,000 บาทขึ้นไป</option>
+            </select>
+          </label>
+          <label class="wide">สมาชิกที่สนใจ<input id="preferredMembers" name="preferredMembers" placeholder="ให้ทีมงานแนะนำ"></label>
+          <label class="wide">รายละเอียดงาน<textarea id="briefDetail" name="briefDetail" rows="3" placeholder="วัน เวลา สถานที่ และรูปแบบงาน"></textarea></label>
+          <div class="wide actions"><button class="btn" type="submit">สร้างบรีฟ</button><small>ข้อมูลจะไม่ถูกส่งอัตโนมัติ</small></div>
+        </form>
+        <div id="bookingSuccess" hidden>
+          <h3 tabindex="-1">บรีฟสำหรับส่งให้ทีมงาน</h3>
+          <pre id="briefSummaryText"></pre>
+          <div class="actions">
+            <button class="btn" id="copyBriefBtn">คัดลอกบรีฟ</button>
+            <button id="resetBriefBtn">แก้ไขบรีฟ</button>
+          </div>
+          <p id="copyStatus" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="channels">
+    <div class="wrap">
+      <div class="social">
+        <a class="brand" href="#top"><img src="assets/logo.svg" alt="CGM48"></a>
+        <a href="https://www.facebook.com/cgm48official">Facebook</a>
+        <a href="https://www.instagram.com/cgm48official">Instagram</a>
+        <a href="https://www.youtube.com/@CGM48official">YouTube</a>
+        <a href="https://x.com/cgm48official">X</a>
+        <a href="https://www.tiktok.com/@cgm48official_th">TikTok</a>
+      </div>
+      <div class="note">
+        <small>© 2026 CGM48 / iAM · สงวนลิขสิทธิ์ภาพและผลงานของศิลปิน · เว็บไซต์ต้นแบบเพื่อการศึกษา</small>
+        <a class="link" href="https://cgm48official.com/">เว็บไซต์ทางการ <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="memberModal" aria-labelledby="modalMemberName">
+    <button id="modalClose" aria-label="ปิด" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <img id="modalPhoto" alt="">
+    <div class="profile">
+      <p id="modalRole"></p>
+      <h2 id="modalMemberName"></h2>
+      <p id="modalFullName"></p>
+      <div class="actions">
+        <button class="btn" id="bookThisMemberBtn">เลือกติดต่องาน</button>
+        <a class="link" id="memberPage" target="_blank" rel="noopener">โปรไฟล์ <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
