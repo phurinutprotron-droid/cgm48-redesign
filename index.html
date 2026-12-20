@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>CGM48 — สถานีเชียงใหม่ • ตารางงาน สมาชิก และผลงานเพลง</title>
+  <title>CGM48 — สถานีเชียงใหม่ • ข่าวสาร ตารางงาน และผลงานเพลง</title>
   <link rel="stylesheet" href="styles.css">
   <script src="concerts.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="news.js" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -22,6 +23,7 @@
       <a href="#top" class="brand"><img src="assets/logo.svg" alt="CGM48"></a>
       <nav id="siteNav" aria-label="เมนูหลัก">
         <a href="#top" aria-current="location">หน้าแรก</a>
+        <a href="#news">ข่าวสาร</a>
         <a href="#schedule">ตารางงาน</a>
         <a href="#tickets">บัตรคอนเสิร์ต</a>
         <a href="#members">สมาชิก</a>
@@ -52,6 +54,22 @@
           <span id="slideNumber">01</span><span class="track"></span><span id="total">04</span>
           <button id="next" aria-label="เพลงถัดไป"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
+      </div>
+    </section>
+
+    <section id="news" class="wrap section" aria-labelledby="newsTitle">
+      <div class="heading">
+        <h2 id="newsTitle">ข่าวล่าสุด <span>News</span></h2>
+        <div class="filters" id="newsFilters" role="group" aria-label="กรองข่าว">
+          <button data-filter="all" aria-pressed="true">ทั้งหมด</button>
+          <button data-filter="video">YouTube</button>
+          <button data-filter="update">ข่าววง</button>
+        </div>
+      </div>
+      <div id="newsList"></div>
+      <div class="news-bottom">
+        <button class="expand" id="moreNews" aria-controls="newsList">ดูข่าวทั้งหมด</button>
+        <a href="https://www.youtube.com/@CGM48official" class="link" target="_blank" rel="noopener">ช่อง CGM48 บน YouTube <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
 
@@ -171,7 +189,7 @@
         <a href="https://www.tiktok.com/@cgm48official_th">TikTok</a>
       </div>
       <div class="note">
-        <small>© 2026 CGM48 / iAM · สงวนลิขสิทธิ์ภาพและผลงานของศิลปิน · เว็บไซต์ต้นแบบเพื่อการศึกษา</small>
+        <small>© 2026 CGM48 / iAM · สงวนลิขสิทธิ์ภาพและผลงานของศิลปิน · เว็บไซต์ต้นแบบเพื่อเสนอขายให้ iAM · ไม่ใช่เว็บไซต์ทางการ</small>
         <a class="link" href="https://cgm48official.com/">เว็บไซต์ทางการ <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>

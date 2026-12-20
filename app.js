@@ -279,7 +279,7 @@ const links = [...nav.querySelectorAll('a')];
 function highlight() {
   const active = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
     ? '#channels'
-    : ['#booking','#discography','#members','#tickets','#schedule'].find(id => $(id).getBoundingClientRect().top <= $('header').offsetHeight + 50) || '#top';
+    : ['#booking','#discography','#members','#tickets','#schedule','#news'].find(id => $(id).getBoundingClientRect().top <= $('header').offsetHeight + 50) || '#top';
   for (const link of links) {
     if (link.hash === active) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
