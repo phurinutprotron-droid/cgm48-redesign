@@ -370,7 +370,11 @@ nav{gap:clamp(15px,2.3vw,40px)}
     .plane{animation:flight 2.65s ease-in-out both}
     #route{animation:trail 3.8s linear both}
   }
-  nav a[aria-current]::after,.filters [aria-pressed=true]::after{animation:revealLine .32s ease-out}
+  nav a[aria-current]::after{animation:revealLine .32s ease-out}
+  .filters button[aria-pressed=true]::after{
+    transform-origin:left;
+    animation:slideFilter .36s cubic-bezier(.22,1,.36,1)
+  }
   .news-row:nth-child(2){animation-delay:45ms;animation-fill-mode:backwards}
   .news-row:nth-child(3){animation-delay:90ms;animation-fill-mode:backwards}
   .show-ticket{position:relative}
@@ -388,4 +392,24 @@ nav{gap:clamp(15px,2.3vw,40px)}
 }
 @media(prefers-reduced-motion:reduce){
   .print:hover{transform:rotate(3.5deg)}
+}
+
+@keyframes slideFilter{
+  from{transform:translateX(var(--slide-x,0px)) scaleX(var(--slide-scale,0))}
+  to{transform:none}
+}
+#membersGrid{align-content:start;overflow-anchor:none}
+@media(prefers-reduced-motion:no-preference){
+  /* Keep the soft viewport edge inside the portraits, clear of the controls. */
+  .member-window{clip-path:inset(-12px -14px)}
+  .member-window::after{
+    content:"";position:fixed;inset:auto 0 0;z-index:1;pointer-events:none;
+    height:clamp(44px,8vh,82px);
+    -webkit-backdrop-filter:blur(7px);
+    backdrop-filter:blur(7px);
+    background:linear-gradient(transparent,#f1f8f466);
+    -webkit-mask-image:linear-gradient(transparent,#000);
+    mask-image:linear-gradient(transparent,#000)
+  }
+  .member-window:has(:focus-visible)::after{display:none}
 }

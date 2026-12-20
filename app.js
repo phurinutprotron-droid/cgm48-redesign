@@ -83,7 +83,20 @@ function filters(selector, update) {
   group.onclick = event => {
     const clicked = event.target.closest('[data-filter]');
     if (!clicked) return;
+    const previous = group.querySelector('[aria-pressed="true"]');
+    if (previous === clicked) return;
+    const from = previous?.getBoundingClientRect();
     group.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button === clicked));
+    if (from && !reducedMotion.matches) {
+      const to = clicked.getBoundingClientRect();
+      if (Math.abs(from.top - to.top) < 4) {
+        clicked.style.setProperty('--slide-x', (from.left - to.left) + 'px');
+        clicked.style.setProperty('--slide-scale', from.width / to.width);
+      } else {
+        clicked.style.removeProperty('--slide-x');
+        clicked.style.removeProperty('--slide-scale');
+      }
+    }
     update(clicked.dataset.filter);
   };
 }
@@ -171,7 +184,14 @@ const members = [
 let memberFilter = 'all';
 let allMembers = false;
 const memberSearch = $('#memberSearch');
-function renderMembers() {
+const memberGrid = $('#membersGrid');
+let leaving;
+let resizing;
+function renderMembers(enter = false) {
+  leaving?.cancel();
+  leaving = null;
+  const oldHeight = memberGrid.getBoundingClientRect().height;
+  resizing?.cancel();
   const query = memberSearch.value.trim().toLowerCase();
   const list = members.filter(m =>
     ['all', m.team, String(m.gen)].includes(memberFilter) &&
@@ -185,13 +205,42 @@ function renderMembers() {
       <b>${m.name}</b><small>${m.team} · รุ่น ${m.gen}</small>
     </button>`).join('') || '<p class="empty">ไม่พบสมาชิก ลองเปลี่ยนชื่อหรือตัวกรอง</p>';
   expansion($('#moreMembers'), allMembers, 'สมาชิก', list.length - limit);
+  if (!enter || reducedMotion.matches) return;
+
+  const height = memberGrid.getBoundingClientRect().height;
+  const ease = 'cubic-bezier(.22,1,.36,1)';
+  if (height !== oldHeight) {
+    resizing = memberGrid.animate([
+      {height:oldHeight + 'px',overflow:'clip'},
+      {height:height + 'px',overflow:'clip'}
+    ], {duration:440,easing:ease});
+  }
+  const columns = getComputedStyle(memberGrid).gridTemplateColumns.split(' ').length;
+  [...memberGrid.children].forEach((card, i) => {
+    const row = Math.floor(i / columns);
+    const delay = Math.min(210, row * 82 + (i % columns) * 32);
+    card.animate([
+      {opacity:0,transform:'translateY(46px) scale(.975)',filter:'blur(9px)'},
+      {opacity:1,transform:'none',filter:'blur(0px)'}
+    ], {duration:520,delay,easing:ease,fill:'backwards'});
+  });
 }
 filters('#memberFilters', value => {
   memberFilter = value;
   allMembers = false;
-  renderMembers();
+  if (reducedMotion.matches || !memberGrid.animate) return renderMembers();
+  // A burst of clicks shares one exit and renders only the last requested team.
+  if (leaving) return;
+  leaving = memberGrid.animate([
+    {opacity:1,transform:'none'},
+    {opacity:0,transform:'translateY(-10px)'}
+  ], {duration:130,easing:'ease-in',fill:'forwards'});
+  const exit = leaving;
+  exit.onfinish = () => {
+    if (leaving === exit) renderMembers(true);
+  };
 });
-memberSearch.oninput = renderMembers;
+memberSearch.oninput = () => renderMembers();
 $('#moreMembers').onclick = () => {
   allMembers = !allMembers;
   renderMembers();
@@ -201,7 +250,8 @@ renderMembers();
 
 const dialog = $('#memberModal');
 let selected;
-$('#membersGrid').onclick = event => {
+memberGrid.onclick = event => {
+  if (leaving) return;
   const card = event.target.closest('[data-member]');
   if (!card) return;
   selected = members.find(m => m.id === card.dataset.member);
