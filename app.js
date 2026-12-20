@@ -107,43 +107,29 @@ function expansion(button, expanded, label, count) {
   button.innerHTML = (expanded ? 'แสดงน้อยลง' : `ดู${label}ทั้งหมด`) + icon('plus');
 }
 
-const events = [
-  {day:'25–27', month:'ธ.ค.', title:'BNK48 & CGM48 Santy Factory', venue:'MCC Hall, เดอะมอลล์ บางกะปิ', info:'กิจกรรมคริสต์มาสกับสมาชิก BNK48 และ CGM48 เวลา 10.30–21.00 น.'},
-  {day:'19–20', month:'ธ.ค.', title:'Kimi to Doko ka e Ikitai Roadshow', venue:'Paradise Park, กรุงเทพฯ', info:'พบกับ BNK48 และ CGM48 ที่ Royal Park Plaza ชั้น 1 เริ่มเวลา 12.00 น.', type:'release'},
-  {day:'12–13', month:'ธ.ค.', title:'สถานีเชียงใหม่ Exhibition Book & Fansign', venue:'Muan More Space, เชียงใหม่', info:'งานเปิดตัวหนังสือภาพสถานีเชียงใหม่และกิจกรรมแจกลายเซ็นกับสมาชิก CGM48'},
-  {day:'14', month:'พ.ย.', title:'BNK48 & CGM48 Journey of Dreams', venue:'MCC Hall, เดอะมอลล์ บางกะปิ', info:'คอนเสิร์ตและงานประกาศผล Senbatsu General Election 2026', type:'concert'},
-  {day:'04', month:'ก.ค.', title:'Koi Tsunjatta – Let me know! First Live', venue:'MAYA, เชียงใหม่', info:'การแสดงซิงเกิลที่ 11 ครั้งแรกที่ MAYA Lifestyle Shopping Center', type:'release'},
-  {day:'29', month:'มี.ค.', title:'Siam-Nippon Summer Fest 2026', venue:'กรุงเทพฯ', info:'ประกาศรายชื่อสมาชิกเซ็มบัตสึซิงเกิลที่ 11', type:'release'}
-];
-
-let eventFilter = 'all';
-let allEvents = false;
-function renderSchedule() {
-  const list = events.filter(item => eventFilter === 'all' || item.type === eventFilter ||
-    (eventFilter === 'dec' && item.month === 'ธ.ค.'));
-  $('#scheduleList').innerHTML = list.slice(0, allEvents ? list.length : 3).map(item => `
-    <details>
-      <summary>
-        <span class="date"><b>${item.day}</b><span>${item.month} <small>2026</small></span></span>
-        <strong>${item.title}</strong>
-        <span class="venue">${icon('pin')}${item.venue}</span>${icon('plus')}
-      </summary>
-      <p>${item.info}${item.type === 'concert' ? '<a class="demo-link" href="tickets.html?show=dreams">ลองเลือกที่นั่งรอบจำลอง →</a>' : ''}</p>
-    </details>`).join('');
-  expansion($('#moreEvents'), allEvents, 'ตารางงาน', list.length - 3);
-}
-filters('#scheduleFilters', value => {
-  eventFilter = value;
-  allEvents = false;
-  renderSchedule();
-});
-$('#moreEvents').onclick = () => {
-  allEvents = !allEvents;
-  renderSchedule();
-  if (!allEvents) $('#schedule').scrollIntoView();
+const birthdays = {
+  "jingjing": "01-30",
+  "nana": "02-27",
+  "lookked": "07-06",
+  "ginna": "12-10",
+  "kwan": "03-04",
+  "lingling": "07-20",
+  "ploen": "02-26",
+  "prae": "01-03",
+  "else": "08-12",
+  "nisha": "09-04",
+  "emma": "02-12",
+  "hongyok": "01-27",
+  "praifa": "01-04",
+  "satangpound": "10-26",
+  "shenae": "11-07",
+  "valentine": "02-14",
+  "lewlew": "12-24",
+  "chifa": "10-17",
+  "namphet": "02-24",
+  "punpon": "01-12",
+  "tara": "06-05"
 };
-renderSchedule();
-
 $('#showList').innerHTML = concerts.map(show => `
   <a class="show-ticket" href="tickets.html?show=${show.id}">
     <img src="assets/${show.image}.webp" alt="">
@@ -181,6 +167,12 @@ const members = [
 ].map(([name, thai, fullName, gen, team, role]) =>
   ({name, thai, fullName, gen, team, role, id:name.toLowerCase()}));
 
+const favorites = new Set();
+let persistent = true;
+try {
+  const saved = JSON.parse(localStorage.getItem('cgm48.favorites') || '[]');
+  members.filter(m => saved.includes(m.id)).forEach(m => favorites.add(m.id));
+} catch { persistent = false; }
 let memberFilter = 'all';
 let allMembers = false;
 const memberSearch = $('#memberSearch');
@@ -200,10 +192,10 @@ function renderMembers(enter = false) {
   const limit = query || memberFilter !== 'all' ? list.length : 12;
   $('#membersCount').textContent = list.length + ' คน';
   $('#membersGrid').innerHTML = list.slice(0, allMembers ? list.length : limit).map(m => `
-    <button class="member-card" data-member="${m.id}" aria-haspopup="dialog">
+    <div class="portrait"><button class="member-card" data-member="${m.id}" aria-haspopup="dialog">
       <img src="assets/${m.id}.webp" alt="" loading="lazy">
       <b>${m.name}</b><small>${m.team} · รุ่น ${m.gen}</small>
-    </button>`).join('') || '<p class="empty">ไม่พบสมาชิก ลองเปลี่ยนชื่อหรือตัวกรอง</p>';
+    </button><button class="favorite" aria-label="เลือก ${m.name} เป็นโอชิ" aria-pressed="${favorites.has(m.id)}" data-like="${m.id}">${icon('heart')}</button></div>`).join('') || '<p class="empty">ไม่พบสมาชิก ลองเปลี่ยนชื่อหรือตัวกรอง</p>';
   expansion($('#moreMembers'), allMembers, 'สมาชิก', list.length - limit);
   if (!enter || reducedMotion.matches) return;
 
@@ -252,10 +244,17 @@ const dialog = $('#memberModal');
 let selected;
 memberGrid.onclick = event => {
   if (leaving) return;
+  const heart = event.target.closest('[data-like]');
+  if (heart) return toggleOshi(heart.dataset.like);
   const card = event.target.closest('[data-member]');
   if (!card) return;
-  selected = members.find(m => m.id === card.dataset.member);
-  $('#modalPhoto').src = card.querySelector('img').src;
+  openMember(card.dataset.member);
+};
+function openMember(id) {
+  selected = members.find(m => m.id === id);
+  $('#born').textContent = 'วันเกิด ' + birthdayLabel(id);
+  syncLikes();
+  $('#modalPhoto').src = 'assets/' + id + '.webp';
   $('#modalRole').textContent = [selected.team, 'รุ่น ' + selected.gen, selected.role].filter(Boolean).join(' · ');
   $('#modalMemberName').textContent = selected.name;
   $('#modalFullName').textContent = selected.thai + ' · ' + selected.fullName;
@@ -367,6 +366,7 @@ function highlight() {
   const active = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
     ? '#channels'
     : ['#booking','#discography','#members','#tickets','#schedule','#news'].find(id => $(id).getBoundingClientRect().top <= $('header').offsetHeight + 50) || '#top';
+  document.querySelectorAll('.dock a').forEach(a => a.classList.toggle('here', a.hash === active));
   for (const link of links) {
     if (link.hash === active) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
@@ -387,7 +387,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
         {duration:440,delay:Math.min(stagger++ * 45,180),fill:'backwards',easing:'cubic-bezier(.2,.7,.3,1)'});
     }
   }, {rootMargin:'0px 0px -16px'});
-  document.querySelectorAll('.heading,.member-card,.video,.show-ticket,#scheduleList,#newsList').forEach(el => observer.observe(el));
+  document.querySelectorAll('.heading,.portrait,.video,.show-ticket,#scheduleList,#newsList').forEach(el => observer.observe(el));
 }
 
 

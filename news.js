@@ -1,9 +1,5 @@
 (() => {
-  const announcements = [
-    {date:'2026-12-20', title:'BNK48 และ CGM48 พบกันในงาน Santy Factory วันที่ 25–27 ธันวาคม ที่ MCC Hall บางกะปิ', image:'assets/chiang-mai.webp', href:'https://brickinfotv.com/event/bnk48-cgm48-santy-factory', label:'กิจกรรม'},
-    {date:'2026-12-09', title:'พาชมนิทรรศการ “สถานีเชียงใหม่” กับสมาชิก CGM48', image:'assets/station.webp', href:'https://www.youtube.com/watch?v=M7jiWf5RV04', label:'นิทรรศการ'},
-    {date:'2026-12-05', title:'ชมมิวสิกวิดีโอ “สถานีเชียงใหม่” เพลงหลักจาก CGM48 Original Stage', image:'assets/station.webp', href:'https://www.youtube.com/watch?v=BVVsngvVpY0', label:'ผลงานเพลง'}
-  ];
+  const announcements = stories.filter(s => s.slug !== 'about').map(s => ({...s,href:'story.html?post='+s.slug}));
   const fallback = [
     ['yy9ba26_WUg','2026-12-20','Ploen CGM48 | Umbrella Challenge'],
     ['VhHCugvEeAc','2026-12-19','Nana CGM48 | Umbrella Challenge'],
@@ -48,6 +44,7 @@
   }
 
   function render() {
+    window.officialVideos = videos;
     const items = [...videos, ...announcements]
       .filter(item => category === 'all' || category === (item.id ? 'video' : 'update'))
       .sort((a,b) => Date.parse(b.date) - Date.parse(a.date));
@@ -82,6 +79,8 @@
     }
     if (!fresh.length || Date.parse(fresh[0].date) < Date.parse(fallback[0].date)) return;
     videos = fresh;
+    window.officialVideos = fresh;
+    if ($('#oshi').open) renderSaved();
     if (category !== 'update' && !list.contains(document.activeElement)) render();
   }
   refreshVideos().catch(() => { /* Keep the bundled headlines when the feed is unavailable. */ });
