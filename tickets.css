@@ -125,3 +125,18 @@ footer{padding-block:26px}
   .pass-body{padding:18px}
   #pass .btn{padding-inline:14px;font-size:14px}
 }
+
+.pass-head{position:relative;overflow:hidden}
+.confetti{position:absolute;top:0;width:5px;height:9px;pointer-events:none}
+@keyframes issueTicket{
+  from{opacity:0;transform:translateY(36px) rotate(-4deg) scale(.94)}
+  75%{opacity:1;transform:translateY(-3px) rotate(1deg)}
+  to{transform:none}
+}
+@keyframes stageLight{0%,100%{opacity:.15}50%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  #pass[open]{animation:issueTicket .46s ease-out}
+  .stage svg path:last-child{animation:stageLight 1.6s ease-out 2}
+  .seat{transition:background-color .2s,translate .16s}
+  @media(hover:hover){.seat:enabled:hover{translate:0 -2px}}
+}

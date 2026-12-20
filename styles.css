@@ -353,3 +353,39 @@ nav{gap:clamp(15px,2.3vw,40px)}
   .news-art img{transition:scale .3s}
   .news-row:hover img{scale:1.06}
 }
+
+/* A single paper-plane flight above the postcard. */
+.hero{position:relative}
+.airmail{display:none;position:absolute;pointer-events:none;left:0;top:1%;width:min(21%,320px);height:auto;color:#237965}
+#route{stroke-dasharray:5 7;stroke-width:1.5;opacity:.58}
+.plane{offset-path:url(#route);offset-anchor:0px 0px;offset-rotate:auto;stroke-width:1.6}
+@keyframes flight{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes trail{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes arrive{from{opacity:0}15%,80%{opacity:1}to{opacity:0}}
+@keyframes revealLine{from{scale:0 1}to{scale:1 1}}
+@keyframes shine{from{translate:-150% 0}to{translate:420% 0}}
+@media(prefers-reduced-motion:no-preference){
+  @supports (offset-path:path("M0 0L10 10")){
+    .airmail{display:block;animation:arrive 3.8s both}
+    .plane{animation:flight 2.65s ease-in-out both}
+    #route{animation:trail 3.8s linear both}
+  }
+  nav a[aria-current]::after,.filters [aria-pressed=true]::after{animation:revealLine .32s ease-out}
+  .news-row:nth-child(2){animation-delay:45ms;animation-fill-mode:backwards}
+  .news-row:nth-child(3){animation-delay:90ms;animation-fill-mode:backwards}
+  .show-ticket{position:relative}
+  .show-ticket::after{content:"";position:absolute;inset:0 auto 0 0;width:32%;pointer-events:none;
+    background:linear-gradient(110deg,transparent 28%,#fff9,transparent 72%);translate:-150% 0}
+  .show-ticket:is(:hover,:focus-visible)::after{animation:shine .8s ease-out}
+  @media(hover:hover){
+    .print:hover{transform:perspective(1050px) rotate(2deg) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) translateY(-4px);transition:transform .18s ease-out}
+    .member-card img{transition:transform .35s}
+    .member-card:hover img{transform:rotate(-1.5deg) scale(1.035)}
+  }
+  @media(max-width:700px){
+    .airmail{width:34%;top:0}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .print:hover{transform:rotate(3.5deg)}
+}

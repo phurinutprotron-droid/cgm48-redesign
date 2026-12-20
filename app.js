@@ -14,6 +14,8 @@ $('#discographyGrid').innerHTML = songs.map(song => `
     <b>${song.title}</b><small>${song.subtitle}</small>
   </a>`).join('');
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const postcard = $('.print');
 let current = 0;
 const pad = n => String(n).padStart(2, '0');
 $('#total').textContent = pad(songs.length);
@@ -29,11 +31,46 @@ function changeSong(step) {
   $('#photo').alt = `ดู MV ${song.title} บน YouTube`;
   $('#slideNumber').textContent = pad(current + 1);
   $('.track').style.setProperty('--progress', (current + 1) / songs.length * 100 + '%');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    $('.print').animate([{opacity:.2, translate:`${step * 24}px 0`, rotate:`${step * 3}deg`}, {opacity:1, translate:'0 0', rotate:'0deg'}], {duration:420, easing:'ease-out'});
+  if (!reducedMotion.matches) {
+    postcard.animate([
+      {opacity:0, translate:`${step * 54}px 10px`, rotate:`${step * 6}deg`},
+      {opacity:1, translate:'0 0', rotate:'0deg'}
+    ], {duration:480, easing:'cubic-bezier(.16,1,.3,1)'});
     $('.intro').animate([{opacity:.2, translate:'0 8px'}, {opacity:1, translate:'0 0'}], {duration:300});
+    $('.stamp').animate([{opacity:0,scale:1.6},{opacity:1,scale:.92},{opacity:1,scale:1}],
+      {delay:240, duration:280, fill:'backwards'});
+    $('.airmail').getAnimations({subtree:true}).forEach(animation => {
+      animation.currentTime = 0;
+      animation.play();
+    });
   }
 }
+
+// Keep a tap on the postcard as a video link, but let a horizontal swipe turn the page.
+let touch;
+postcard.addEventListener('touchstart', e => {
+  touch = e.touches.length === 1 ? e.touches[0] : null;
+}, {passive:true});
+postcard.addEventListener('touchend', e => {
+  if (!touch) return;
+  const dx = e.changedTouches[0].clientX - touch.clientX;
+  const dy = e.changedTouches[0].clientY - touch.clientY;
+  touch = null;
+  if (Math.abs(dx) < 44 || Math.abs(dx) < 1.6 * Math.abs(dy)) return;
+  if (e.cancelable) e.preventDefault();
+  changeSong(dx < 0 ? 1 : -1);
+}, {passive:false});
+
+postcard.onpointermove = e => {
+  if (reducedMotion.matches || e.pointerType !== 'mouse') return;
+  const box = postcard.getBoundingClientRect();
+  postcard.style.setProperty('--pitch', (0.5 - (e.clientY-box.top)/box.height)*7 + 'deg');
+  postcard.style.setProperty('--yaw', ((e.clientX-box.left)/box.width - 0.5)*8 + 'deg');
+};
+postcard.onpointerleave = () => {
+  postcard.style.removeProperty('--pitch');
+  postcard.style.removeProperty('--yaw');
+};
 $('#prev').onclick = () => changeSong(-1);
 $('#next').onclick = () => changeSong(1);
 $('.hero').onkeydown = event => {
@@ -287,6 +324,21 @@ function highlight() {
 }
 window.addEventListener('scroll', highlight, {passive:true});
 highlight();
+
+// Play each entrance once. Content stays visible if motion or observation is unavailable.
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    let stagger = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (reducedMotion.matches || entry.target.contains(document.activeElement)) continue;
+      entry.target.animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],
+        {duration:440,delay:Math.min(stagger++ * 45,180),fill:'backwards',easing:'cubic-bezier(.2,.7,.3,1)'});
+    }
+  }, {rootMargin:'0px 0px -16px'});
+  document.querySelectorAll('.heading,.member-card,.video,.show-ticket,#scheduleList,#newsList').forEach(el => observer.observe(el));
+}
 
 
 

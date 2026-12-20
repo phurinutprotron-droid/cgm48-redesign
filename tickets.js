@@ -83,7 +83,12 @@ function updateOrder() {
     $('#seatTags').append(tag);
   }
   $('#quantity').textContent = 'รวม ' + seats.length + ' ที่นั่ง';
-  $('#totalPrice').textContent = money(total);
+  const price = $('#totalPrice');
+  const changed = price.textContent && price.textContent !== money(total);
+  price.textContent = money(total);
+  if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    price.animate([{translate:'0 5px',opacity:.4},{translate:'0 0',opacity:1}],{duration:260});
+  }
   $('#clear').hidden = !seats.length;
   $('#confirm').disabled = !seats.length;
 }
@@ -99,6 +104,22 @@ $('#confirm').onclick = () => {
   $('#passSeats').textContent = [...rounds[round]].sort().join(', ');
   $('#passTotal').textContent = $('#quantity').textContent + ' · ' + $('#totalPrice').textContent;
   $('#pass').showModal();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const head = $('.pass-head');
+  for (let i = 0; i < 22; i++) {
+    const piece = document.createElement('i');
+    piece.className = 'confetti';
+    piece.setAttribute('aria-hidden','true');
+    piece.style.backgroundColor = ['#f8c568','#94eec4','#fff7d8','#e79989'][i%4];
+    piece.style.left = 2 + Math.random()*96 + '%';
+    head.append(piece);
+    const fall = piece.animate([
+      {transform:'translateY(-10px)',opacity:0},
+      {opacity:1,offset:.2},
+      {transform:`translate(${Math.random()*52-26}px,100px) rotate(${180+Math.random()*480}deg)`,opacity:0}
+    ],{delay:Math.random()*220,duration:780+Math.random()*450,fill:'both'});
+    fall.onfinish = fall.oncancel = () => piece.remove();
+  }
 };
 $('#revise').onclick = () => $('#pass').close();
 renderHall();
