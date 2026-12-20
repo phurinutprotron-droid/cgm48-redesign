@@ -100,3 +100,8 @@
   form :is(input,select,textarea),pre,.search,#modalClose:hover{background:var(--light)}
   h2 span{color:var(--green)}
 }
+
+/* Keep the dated list and direct profile links usable without scripts. */
+html:not(.calendar-ready) :is(.calendar,#scheduleFilters,.favorite,.oshi-open,#saveOshi){display:none}
+html:not(.calendar-ready) .planner{display:block}
+html:not(.members-ready) :is(#members .search,#members .roster,#moreMembers){display:none}

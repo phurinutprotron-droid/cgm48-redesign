@@ -59,7 +59,6 @@ const bangkok = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Bangkok'});
 let nowDay = bangkok.format(new Date());
 let month = nowDay.slice(0,7), filterBy = 'next', picked = '';
 const thaiDate = (iso,options) => new Date(iso+'T12:00:00').toLocaleDateString('th-TH-u-ca-gregory',options);
-const birthdayLabel = id => thaiDate('2000-'+birthdays[id],{day:'numeric',month:'long'});
 const shortDay = day => thaiDate(day,{day:'numeric',month:'short'});
 function birthdayRows(year){
   return members.map(m=>{
@@ -109,7 +108,7 @@ function renderPlan(){
     if(e.id) return `<button class="birth" data-profile="${e.id}"><img alt="" src="assets/${e.id}.webp"><span>${date}<strong>${e.title}</strong></span>${icon('arrow')}</button>`;
     return `<details><summary><span>${date}<strong>${e.title}</strong>${e.venue}</span>${icon('plus')}</summary><p>${e.info} ${e.post?'<a class="link" href="story.html?post='+e.post+'">อ่านต่อ →</a>':''}</p></details>`;
   }).join('') || '<p class="free">ยังไม่มีรายการในวันนี้</p>';
-  if(!reducedMotion.matches) $('#scheduleList').animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:260});
+  if(!reducedMotion.matches && $('#scheduleList').animate) $('#scheduleList').animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:260});
 }
 function planMode(mode, date=''){
   filterBy=mode;
@@ -139,6 +138,7 @@ $('#scheduleList').onclick=e=>{
   if(id)openMember(id);
 };
 renderPlan();
+document.documentElement.classList.add('calendar-ready');
 setInterval(()=>{
   const day=bangkok.format(new Date());
   if(day!==nowDay){nowDay=day;planMode(filterBy,picked);}

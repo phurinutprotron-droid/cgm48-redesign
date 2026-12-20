@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>CGM48 — สถานีเชียงใหม่ • ข่าวสารใหม่ ตารางงาน และผลงานเพลง</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="fans.css">
-  <script src="stories.js" defer></script>
-  <script src="concerts.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="calendar.js" defer></script>
-  <script src="news.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261220-2">
+  <link rel="stylesheet" href="fans.css?v=20261220-2">
+  <script src="stories.js?v=20261220-2" defer></script>
+  <script src="concerts.js?v=20261220-2" defer></script>
+  <script src="app.js?v=20261220-2" defer></script>
+  <script src="calendar.js?v=20261220-2" defer></script>
+  <script src="news.js?v=20261220-2" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -110,14 +110,38 @@
           <div id="days"></div>
           <div class="key"><span>กิจกรรม</span><span>วันเกิด</span><button id="today">วันนี้</button></div>
         </div>
-        <div class="agenda"><h3 id="agendaTitle" aria-live="polite"></h3><div id="scheduleList"></div></div>
+        <div class="agenda"><h3 id="agendaTitle" aria-live="polite">รายการกิจกรรม</h3><div id="scheduleList"><details><summary><span><small>25/12/2026 – 27/12/2026</small><strong>BNK48 & CGM48 Santy Factory</strong>MCC Hall, เดอะมอลล์ บางกะปิ</span>＋</summary><p>กิจกรรมคริสต์มาสกับสมาชิก BNK48 และ CGM48 เวลา 10.30–21.00 น.</p></details>
+<details><summary><span><small>19/12/2026 – 20/12/2026</small><strong>Kimi to Doko ka e Ikitai Roadshow</strong>Paradise Park, กรุงเทพฯ</span>＋</summary><p>พบกับ BNK48 และ CGM48 ที่ Royal Park Plaza ชั้น 1 เริ่มเวลา 12.00 น.</p></details>
+<details><summary><span><small>12/12/2026 – 13/12/2026</small><strong>สถานีเชียงใหม่ Exhibition Book & Fansign</strong>Muan More Space, เชียงใหม่</span>＋</summary><p>งานเปิดตัวหนังสือภาพสถานีเชียงใหม่และกิจกรรมแจกลายเซ็นกับสมาชิก CGM48</p></details>
+<details><summary><span><small>05/12/2026 – 13/12/2026</small><strong>CGM48 The Original Stage</strong>Chiang Mai Design Week</span>＋</summary><p>นิทรรศการเบื้องหลังดนตรี เครื่องแต่งกาย และท่าเต้นของสถานีเชียงใหม่</p></details>
+<details><summary><span><small>14/11/2026</small><strong>BNK48 & CGM48 Journey of Dreams</strong>MCC Hall, เดอะมอลล์ บางกะปิ</span>＋</summary><p>คอนเสิร์ตและงานประกาศผล Senbatsu General Election 2026</p></details>
+<details><summary><span><small>04/07/2026</small><strong>Koi Tsunjatta – Let me know! First Live</strong>MAYA, เชียงใหม่</span>＋</summary><p>การแสดงซิงเกิลที่ 11 ครั้งแรกที่ MAYA Lifestyle Shopping Center</p></details>
+<details><summary><span><small>29/03/2026</small><strong>Siam-Nippon Summer Fest 2026</strong>กรุงเทพฯ</span>＋</summary><p>ประกาศรายชื่อสมาชิกเซ็มบัตสึซิงเกิลที่ 11</p></details></div></div>
       </div>
       <section id="tickets">
         <div class="heading">
           <h2>บัตรคอนเสิร์ต <span>Tickets</span></h2>
           <p>รอบจำลองสำหรับทดลองเลือกที่นั่ง</p>
         </div>
-        <div id="showList"></div>
+        <div id="showList">
+  <a class="show-ticket" href="tickets.html?show=station">
+    <img src="assets/station.webp" alt="">
+    <div>
+      <small>รอบจำลอง · เชียงใหม่</small>
+      <h3>สถานีเชียงใหม่ Live</h3>
+      <span>16 ม.ค. 2027 · 14:00 / 19:00</span>
+    </div>
+    <b>เลือกที่นั่ง <svg aria-hidden="true"><use href="#arrow"/></svg></b>
+  </a>
+  <a class="show-ticket" href="tickets.html?show=dreams">
+    <img src="assets/hill.webp" alt="">
+    <div>
+      <small>รอบจำลอง · กรุงเทพฯ</small>
+      <h3>Journey of Dreams</h3>
+      <span>23 ม.ค. 2027 · 13:00 / 18:00</span>
+    </div>
+    <b>เลือกที่นั่ง <svg aria-hidden="true"><use href="#arrow"/></svg></b>
+  </a></div>
       </section>
     </section>
 
@@ -139,7 +163,27 @@
           </div>
           <span id="membersCount" aria-live="polite"></span>
         </div>
-        <div class="member-window"><div id="membersGrid"></div></div>
+        <div class="member-window"><div id="membersGrid"><a class="member-card" href="https://cgm48official.com/members/jingjing"><img loading="lazy" src="assets/jingjing.webp" alt=""><b>Jingjing</b><small>Team C · รุ่น 2</small></a>
+<a class="member-card" href="https://cgm48official.com/members/lookked"><img loading="lazy" src="assets/lookked.webp" alt=""><b>Lookked</b><small>Team C · รุ่น 2</small></a>
+<a class="member-card" href="https://cgm48official.com/members/nana"><img loading="lazy" src="assets/nana.webp" alt=""><b>Nana</b><small>Team C · รุ่น 2</small></a>
+<a class="member-card" href="https://cgm48official.com/members/ginna"><img loading="lazy" src="assets/ginna.webp" alt=""><b>Ginna</b><small>Team C · รุ่น 2</small></a>
+<a class="member-card" href="https://cgm48official.com/members/kwan"><img loading="lazy" src="assets/kwan.webp" alt=""><b>Kwan</b><small>Team C · รุ่น 3</small></a>
+<a class="member-card" href="https://cgm48official.com/members/lingling"><img loading="lazy" src="assets/lingling.webp" alt=""><b>Lingling</b><small>Team C · รุ่น 3</small></a>
+<a class="member-card" href="https://cgm48official.com/members/ploen"><img loading="lazy" src="assets/ploen.webp" alt=""><b>Ploen</b><small>Team C · รุ่น 3</small></a>
+<a class="member-card" href="https://cgm48official.com/members/prae"><img loading="lazy" src="assets/prae.webp" alt=""><b>Prae</b><small>Team C · รุ่น 3</small></a>
+<a class="member-card" href="https://cgm48official.com/members/else"><img loading="lazy" src="assets/else.webp" alt=""><b>Else</b><small>Team C · รุ่น 4</small></a>
+<a class="member-card" href="https://cgm48official.com/members/nisha"><img loading="lazy" src="assets/nisha.webp" alt=""><b>Nisha</b><small>Team C · รุ่น 4</small></a>
+<a class="member-card" href="https://cgm48official.com/members/emma"><img loading="lazy" src="assets/emma.webp" alt=""><b>Emma</b><small>Trainee · รุ่น 2</small></a>
+<a class="member-card" href="https://cgm48official.com/members/hongyok"><img loading="lazy" src="assets/hongyok.webp" alt=""><b>Hongyok</b><small>Trainee · รุ่น 4</small></a>
+<a class="member-card" href="https://cgm48official.com/members/praifa"><img loading="lazy" src="assets/praifa.webp" alt=""><b>Praifa</b><small>Trainee · รุ่น 4</small></a>
+<a class="member-card" href="https://cgm48official.com/members/satangpound"><img loading="lazy" src="assets/satangpound.webp" alt=""><b>Satangpound</b><small>Trainee · รุ่น 4</small></a>
+<a class="member-card" href="https://cgm48official.com/members/shenae"><img loading="lazy" src="assets/shenae.webp" alt=""><b>Shenae</b><small>Trainee · รุ่น 4</small></a>
+<a class="member-card" href="https://cgm48official.com/members/valentine"><img loading="lazy" src="assets/valentine.webp" alt=""><b>Valentine</b><small>Trainee · รุ่น 4</small></a>
+<a class="member-card" href="https://cgm48official.com/members/chifa"><img loading="lazy" src="assets/chifa.webp" alt=""><b>Chifa</b><small>Trainee · รุ่น 5</small></a>
+<a class="member-card" href="https://cgm48official.com/members/lewlew"><img loading="lazy" src="assets/lewlew.webp" alt=""><b>Lewlew</b><small>Trainee · รุ่น 5</small></a>
+<a class="member-card" href="https://cgm48official.com/members/namphet"><img loading="lazy" src="assets/namphet.webp" alt=""><b>Namphet</b><small>Trainee · รุ่น 5</small></a>
+<a class="member-card" href="https://cgm48official.com/members/punpon"><img loading="lazy" src="assets/punpon.webp" alt=""><b>Punpon</b><small>Trainee · รุ่น 5</small></a>
+<a class="member-card" href="https://cgm48official.com/members/tara"><img loading="lazy" src="assets/tara.webp" alt=""><b>Tara</b><small>Trainee · รุ่น 5</small></a></div></div>
         <button class="expand" id="moreMembers" aria-controls="membersGrid"></button>
       </div>
     </section>

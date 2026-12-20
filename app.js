@@ -130,16 +130,18 @@ const birthdays = {
   "punpon": "01-12",
   "tara": "06-05"
 };
-$('#showList').innerHTML = concerts.map(show => `
-  <a class="show-ticket" href="tickets.html?show=${show.id}">
-    <img src="assets/${show.image}.webp" alt="">
-    <div>
-      <small>รอบจำลอง · ${show.city}</small>
-      <h3>${show.name}</h3>
-      <span>${show.date} · ${show.times.join(' / ')}</span>
-    </div>
-    <b>เลือกที่นั่ง ${icon('arrow')}</b>
-  </a>`).join('');
+if (typeof concerts !== "undefined") {
+  $('#showList').innerHTML = concerts.map(show => `
+    <a class="show-ticket" href="tickets.html?show=${show.id}">
+      <img src="assets/${show.image}.webp" alt="">
+      <div>
+        <small>รอบจำลอง · ${show.city}</small>
+        <h3>${show.name}</h3>
+        <span>${show.date} · ${show.times.join(' / ')}</span>
+      </div>
+      <b>เลือกที่นั่ง ${icon('arrow')}</b>
+    </a>`).join('');
+}
 
 // Nickname, Thai nickname, full name, generation, team, position
 const members = [
@@ -167,6 +169,7 @@ const members = [
 ].map(([name, thai, fullName, gen, team, role]) =>
   ({name, thai, fullName, gen, team, role, id:name.toLowerCase()}));
 
+const birthdayLabel = id => new Date('2000-'+birthdays[id]+'T12:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'long'});
 const favorites = new Set();
 let persistent = true;
 try {
@@ -239,6 +242,7 @@ $('#moreMembers').onclick = () => {
   if (!allMembers) $('#members').scrollIntoView();
 };
 renderMembers();
+document.documentElement.classList.add('members-ready');
 
 const dialog = $('#memberModal');
 let selected;
@@ -253,7 +257,7 @@ memberGrid.onclick = event => {
 function openMember(id) {
   selected = members.find(m => m.id === id);
   $('#born').textContent = 'วันเกิด ' + birthdayLabel(id);
-  syncLikes();
+  if (typeof syncLikes === 'function') syncLikes();
   $('#modalPhoto').src = 'assets/' + id + '.webp';
   $('#modalRole').textContent = [selected.team, 'รุ่น ' + selected.gen, selected.role].filter(Boolean).join(' · ');
   $('#modalMemberName').textContent = selected.name;
